@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Sample" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launcher_background</item>
+    </style>
+
+    <!-- The redirect activity never draws: it hands the URL over and finishes. -->
+    <style name="Theme.Sample.Redirect" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowNoDisplay">true</item>
+    </style>
+</resources>

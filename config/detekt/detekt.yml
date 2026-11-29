@@ -1,0 +1,37 @@
+# Builds on detekt's default rules; only project-specific overrides live here.
+naming:
+  # A Compose file groups a composable with its small style enum (e.g. a composable and its enum).
+  MatchingDeclarationName:
+    active: false
+  FunctionNaming:
+    # Allow PascalCase @Composable functions.
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+style:
+  MagicNumber:
+    # Enums that mirror Google Play's response codes and modes are the named constants.
+    ignoreEnums: true
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    # Design tokens and demo content are values by nature, not magic numbers.
+    excludes: ['**/test/**', '**/ui/**']
+  ReturnCount:
+    # Early returns that guard a function's preconditions read better than nesting. Sign-in and purchase flows
+    # stop at the first failed step, which is clearest as a short list of early returns.
+    excludeGuardClauses: true
+    max: 4
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    # Small private helpers and interface implementations are not a sign of a class doing too much.
+    ignorePrivate: true
+    ignoreOverridden: true
